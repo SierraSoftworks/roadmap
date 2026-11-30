@@ -1,9 +1,13 @@
 ---
-home: true
+type: home
 
-actions:
-    - text: Get Started
-      link: /guide/
+hero:
+    name: Road map
+    tagline: Generate your team's road-maps from structured data.
+    actions:
+        - theme: brand
+          text: Get Started
+          link: /guide/
 
 features:
     - title: Structured
