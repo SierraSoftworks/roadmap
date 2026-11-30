@@ -1,5 +1,5 @@
 import { defineUserConfig, PageHeader } from 'vuepress'
-import { themeClassic } from '@vuepress/theme-classic'
+import { defaultTheme } from '@vuepress/theme-default'
 import { viteBundler } from '@vuepress/bundler-vite'
 import { getDirname, path } from '@vuepress/utils'
 
@@ -39,15 +39,26 @@ export default defineUserConfig({
     page.headers = fixedHeaders;
   },
 
-  bundler: viteBundler(),
+  // The theme helper imports a VuePress `@temp` module, which only resolves when
+  // it is bundled into the SSR build rather than loaded from node_modules.
+  bundler: viteBundler({ viteOptions: { ssr: { noExternal: ['@vuepress/theme-helper'] } } }),
 
-  theme: themeClassic({
-    logo: 'https://cdn.sierrasoftworks.com/logos/icon.png',
-    logoDark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+  theme: defaultTheme({
+    logo: {
+      light: 'https://cdn.sierrasoftworks.com/logos/icon.png',
+      dark: 'https://cdn.sierrasoftworks.com/logos/icon_light.png',
+    },
 
-    repo: "SierraSoftworks/roadmap",
-    docsDir: 'docs',
-    navbar: [
+    socialLinks: [
+      { icon: "github", link: "https://github.com/SierraSoftworks/roadmap" },
+    ],
+
+    editLink: {
+      pattern: "https://github.com/SierraSoftworks/roadmap/edit/main/docs/:path",
+      text: "Edit this page on GitHub",
+    },
+
+    nav: [
       {
         text: "Getting Started",
         link: "/guide/README.md",
@@ -67,38 +78,38 @@ export default defineUserConfig({
       '/guide/': [
         {
           text: "Getting Started",
-          children: [
-            '/guide/README.md',
+          items: [
+            { link: '/guide/README.md' },
           ]
         },
         {
           text: "Advanced",
-          children: [
-            '/guide/advanced/schema.md',
+          items: [
+            { link: '/guide/advanced/schema.md' },
           ]
         }
       ],
       '/tools/': [
         {
           text: 'Tools',
-          children: [
-            '/tools/README.md',
+          items: [
+            { link: '/tools/README.md' },
           ]
         },
         {
           text: 'Visualizations',
-          children: [
-            '/tools/visualizations/graphviz/README.md',
+          items: [
+            { link: '/tools/visualizations/graphviz/README.md' },
           ]
         },
         {
           text: 'Documentation',
-          children: [
-            '/tools/documentation/docfx/README.md',
-            '/tools/documentation/html/README.md',
-            '/tools/documentation/markdown/README.md',
-            '/tools/documentation/web-viewer/README.md',
-            '/tools/documentation/mkdocs/README.md',
+          items: [
+            { link: '/tools/documentation/docfx/README.md' },
+            { link: '/tools/documentation/html/README.md' },
+            { link: '/tools/documentation/markdown/README.md' },
+            { link: '/tools/documentation/web-viewer/README.md' },
+            { link: '/tools/documentation/mkdocs/README.md' },
           ]
         }
       ]
